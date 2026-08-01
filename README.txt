@@ -39,9 +39,9 @@ controlFlujoCSharp/
 ├── src/
 │   ├── ejercicio01Clima/
 ├── .gitignore
-├── ejercicio01Clima
 ├── LICENSE
-└── README.md
+├── README.md
+└──  ejercicio01Clima
 
 # Ejemplo de ejecución
 Ingrese la cantidad de mediciones: 1
