@@ -1,15 +1,19 @@
 using System;
 
-class programa
+/// <summary>
+/// Clase principal del programa.
+/// Solicita al usuario múltiples mediciones climáticas
+/// y al finalizar muestra estadísticas y reportes.
+/// </summary>
+/// <author>Cristian Alexis Lucio Narváez</author>
+internal class Programa
 {
     /// <summary>
     /// Método principal del programa.
-    /// Solicita al usuario múltiples mediciones climáticas
-    /// y al finalizar muestra estadísticas y reportes.
+    /// Crea mediciones, aplica condicionales y muestra reportes.
     /// </summary>
-    /// <param name="args">Argumentos de línea de comandos (no utilizados en este programa).</param>
+    /// <param name="args">Argumentos de línea de comandos (no utilizados).</param>
     /// <returns>Devuelve 0 si la ejecución finaliza correctamente.</returns>
-    /// <author>Cristian Alexis Lucio Narváez</author>
     static int Main(string[] args)
     {
         // Solicitar al usuario la cantidad de mediciones
@@ -17,13 +21,19 @@ class programa
         int cantidadMediciones = int.Parse(Console.ReadLine());
 
         // Crear arreglo para almacenar las mediciones
-        Medicion[] listaMediciones = new Medicion[cantidadMediciones];
+        medicion[] listaMediciones = new medicion[cantidadMediciones];
         double sumaTemperaturas = 0;
 
         // Capturar datos de cada medición
         for (int indice = 0; indice < cantidadMediciones; indice++)
         {
-            Medicion nuevaMedicion = new Medicion();
+            medicion nuevaMedicion;
+
+            // Ejemplo de polimorfismo: alternar entre Medicion y MedicionAvanzada
+            if (indice % 2 == 0)
+                nuevaMedicion = new medicion();
+            else
+                nuevaMedicion = new medicionAvanzada();
 
             Console.Write("Fecha (dd/MM/yyyy): ");
             string fechaMedicion = Console.ReadLine();
@@ -42,6 +52,21 @@ class programa
 
             Console.Write("Dirección del viento (grados): ");
             nuevaMedicion.direccionViento = double.Parse(Console.ReadLine());
+            
+            // Condicionales: evaluar temperatura
+            if (nuevaMedicion.temperatura < 0)
+                Console.WriteLine("Temperatura bajo cero detectada.");
+            else if (nuevaMedicion.temperatura > 35)
+                Console.WriteLine("Temperatura alta detectada.");
+            else
+                Console.WriteLine("Temperatura dentro de rango normal.");
+                Console.WriteLine();
+            // Si es MedicionAvanzada, pedir descripción del clima
+            if (nuevaMedicion is medicionAvanzada avanzada)
+            {
+                Console.Write("Tiempo atmosférico: ");
+                avanzada.descripcionClima = Console.ReadLine();
+            }
 
             // Guardar la medición en el arreglo
             listaMediciones[indice] = nuevaMedicion;
@@ -61,7 +86,7 @@ class programa
         Console.WriteLine("\nReportes de viento:");
         foreach (var medicion in listaMediciones)
         {
-            Console.WriteLine($"FechaHora: {medicion.fechaHora}, Fuerza: {medicion.fuerzaViento}, Dirección: {medicion.direccionViento}°");
+            Console.WriteLine(medicion.GenerarReporte());
         }
 
         return 0;
