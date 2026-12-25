@@ -91,4 +91,11 @@ FechaHora: 30/07/2026 14:15:00, Temp: 36°C, Viento: 12 Km/h, Dirección: 90°, 
 Autor
 Cristian Alexis Lucio Narváez
 Proyecto académico y portafolio profesional en C#.
+*Compilación de ejercicios prácticos de lógica; algunos parten de ejemplos o
+enunciados estándar trabajados en clase.*
+## Licencia
+Este proyecto se distribuye bajo la licencia [MIT](LICENSE).
+
+  
+
 
